@@ -354,24 +354,42 @@ body {
 
 @keyframes christmas-fall {
   0% {
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(18px, 50vh, 0);
+    transform: translate3d(22px, 50vh, 0) rotate(180deg);
   }
   100% {
-    transform: translate3d(-12px, 110vh, 0);
+    transform: translate3d(-16px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
 .christmas-flake {
   position: absolute;
-  top: -16px;
-  border-radius: 9999px;
+  top: -28px;
+  line-height: 1;
+  user-select: none;
   animation-name: christmas-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
+  text-shadow: 0 1px 6px rgba(139, 30, 45, 0.18), 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+.christmas-bulb {
+  animation: christmas-twinkle 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

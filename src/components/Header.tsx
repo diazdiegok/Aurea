@@ -33,7 +33,11 @@ export function Header() {
   }, [count]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e4d5c5]/70 bg-[#f7f1ea]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#d4b896]/80 bg-[#f7f1ea]/95 backdrop-blur-md">
+      <div className="bg-gradient-to-r from-[#6d1724] via-[#8b1e2d] to-[#1a3c2b] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-[#fdf5e6]">
+        <span>🎄 Cápsula Navideña · Regalá una joya eterna esta Navidad · Envíos a todo el país ✨</span>
+      </div>
+
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
         <Link
           href="/"
@@ -79,13 +83,13 @@ export function Header() {
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className={`btn-press relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4a3b30] text-[#f7f1ea] hover:bg-[#5c4a3d] ${
+            className={`btn-press relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8b1e2d] text-[#fdf5e6] shadow-[0_6px_16px_-8px_rgba(139,30,45,0.7)] hover:bg-[#701623] ${
               pop ? "animate-cart-pop" : ""
             }`}
           >
             <CartIcon className="h-5 w-5" />
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#a67c52] px-1 text-[11px] font-bold text-white shadow-sm">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d4a353] px-1 text-[11px] font-bold text-[#1e140d] shadow-sm">
                 {count}
               </span>
             )}
@@ -114,6 +118,38 @@ export function Header() {
           })}
         </div>
       </nav>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-3 w-full overflow-hidden border-t border-[#e4d5c5]/50 bg-[#f7f1ea]/60"
+      >
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-around px-4">
+          {[
+            "#c92a3e",
+            "#e4b860",
+            "#1f5c3a",
+            "#e4b860",
+            "#c92a3e",
+            "#1f5c3a",
+            "#e4b860",
+            "#c92a3e",
+            "#1f5c3a",
+            "#e4b860",
+            "#c92a3e",
+            "#1f5c3a",
+          ].map((color, idx) => (
+            <span
+              key={idx}
+              className="christmas-bulb inline-block h-2 w-2 rounded-full"
+              style={{
+                backgroundColor: color,
+                boxShadow: `0 0 8px 1px ${color}`,
+                animationDelay: `${(idx % 4) * 0.55}s`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
     </header>
   );
 }

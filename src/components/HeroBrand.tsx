@@ -46,32 +46,42 @@ export function HeroBrand() {
 
   return (
     <div className="relative mx-auto grid max-w-5xl items-center gap-7 px-5 py-12 sm:gap-10 sm:px-6 sm:py-16 md:grid-cols-[auto_1fr] md:py-20">
-      <div
-        className={`mx-auto h-52 w-52 overflow-hidden rounded-full bg-[#faf6f1] shadow-[0_22px_50px_-20px_rgba(74,59,48,0.5)] ring-1 ring-[#d4b896]/55 sm:h-64 sm:w-64 md:mx-0 md:h-72 md:w-72 ${
-          reduceMotion ? "" : "animate-logo-drop"
-        }`}
-      >
-        <div className="relative h-full w-full">
-          <Image
-            src="/logo-hero.webp"
-            alt="Aurea Joyas ADN"
-            fill
-            className="object-contain p-1"
-            sizes="(max-width: 640px) 208px, (max-width: 768px) 256px, 288px"
-            priority
-            unoptimized
-          />
+      <div className="relative mx-auto md:mx-0">
+        <div
+          className={`relative h-52 w-52 overflow-hidden rounded-full bg-[#faf6f1] shadow-[0_22px_55px_-18px_rgba(139,30,45,0.45)] ring-4 ring-[#d4a353]/65 sm:h-64 sm:w-64 md:h-72 md:w-72 ${
+            reduceMotion ? "" : "animate-logo-drop"
+          }`}
+        >
+          <div className="relative h-full w-full">
+            <Image
+              src="/logo-hero.webp"
+              alt="Aurea Joyas ADN"
+              fill
+              className="object-contain p-1"
+              sizes="(max-width: 640px) 208px, (max-width: 768px) 256px, 288px"
+              priority
+              unoptimized
+            />
+          </div>
         </div>
+        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#e4c48a]/70 bg-gradient-to-r from-[#7a1826] via-[#8b1e2d] to-[#1d422f] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#fdf5e6] shadow-md">
+          🎄 Edición Navidad
+        </span>
       </div>
 
       <div className="text-center md:text-left">
+        <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#8b1e2d]/20 bg-[#8b1e2d]/8 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b1e2d]">
+          <span>✨</span>
+          Especial Fiestas 2026
+          <span>❄️</span>
+        </p>
         <h1
           className="font-serif text-[3rem] leading-[0.92] tracking-[0.03em] text-[#4a3b30] sm:text-6xl md:text-7xl"
           aria-label={SITE.name}
         >
           <span>{typed}</span>
           <span
-            className={`ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] bg-[#a67c52] align-baseline ${
+            className={`ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] bg-[#8b1e2d] align-baseline ${
               done ? "opacity-0" : "animate-caret"
             }`}
             aria-hidden="true"
@@ -83,8 +93,8 @@ export function HeroBrand() {
             showRest ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#a67c52]">
-            {SITE.tagline}
+          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8b1e2d]">
+            {SITE.tagline} · Cápsula Navideña
           </p>
           <p className="mx-auto mt-3 max-w-md font-serif text-xl leading-snug text-[#5c4a3d] md:mx-0 md:text-2xl">
             {SITE.manifesto}
@@ -95,12 +105,12 @@ export function HeroBrand() {
               href={`https://wa.me/${SITE.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[#4a3b30] px-6 py-3.5 text-sm font-medium text-[#f7f1ea] shadow-[0_10px_24px_-12px_rgba(74,59,48,0.7)] hover:bg-[#5c4a3d]"
+              className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[#8b1e2d] px-6 py-3.5 text-sm font-medium text-[#fdf5e6] shadow-[0_12px_26px_-12px_rgba(139,30,45,0.75)] hover:bg-[#701623]"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Consultar por WhatsApp
             </a>
-            <InstagramLink className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-[#c9b29a] bg-white px-6 py-3.5 text-sm font-medium text-[#4a3b30] hover:bg-[#f7f1ea]">
+            <InstagramLink className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-[#d4a353] bg-white px-6 py-3.5 text-sm font-medium text-[#4a3b30] hover:bg-[#fdf8f0]">
               <InstagramIcon className="h-4 w-4" />
               Instagram
             </InstagramLink>

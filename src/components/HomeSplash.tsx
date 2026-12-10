@@ -73,22 +73,34 @@ export function HomeSplash() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="home-splash-title"
-        className="relative w-full max-w-[26rem] overflow-hidden rounded-[1.8rem] border border-[#e4c48a]/40 bg-[#14110e] text-[#f6f1ea] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.65)]"
+        className="relative w-full max-w-[26rem] overflow-hidden rounded-[1.8rem] border-2 border-[#e4c48a]/55 bg-gradient-to-b from-[#2b1014] via-[#1c1010] to-[#13221a] text-[#f6f1ea] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)]"
       >
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(228,196,138,0.3), transparent 60%), radial-gradient(ellipse 65% 45% at 50% 100%, rgba(139,30,45,0.28), transparent 65%)",
+              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(228,196,138,0.32), transparent 60%), radial-gradient(ellipse 65% 45% at 50% 100%, rgba(163,36,52,0.32), transparent 65%)",
           }}
           aria-hidden
         />
-        <span
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-3.5 text-sm text-[#e4c48a]/55"
+          className="pointer-events-none absolute inset-x-0 top-0 flex justify-around px-6 pt-2"
         >
-          ❄
-        </span>
+          {["#e4b860", "#d93b4e", "#2d7a4f", "#e4b860", "#d93b4e", "#2d7a4f", "#e4b860"].map(
+            (color, idx) => (
+              <span
+                key={idx}
+                className="christmas-bulb inline-block h-2 w-2 rounded-full"
+                style={{
+                  backgroundColor: color,
+                  boxShadow: `0 0 8px 1px ${color}`,
+                  animationDelay: `${idx * 0.35}s`,
+                }}
+              />
+            )
+          )}
+        </div>
         <button
           type="button"
           onClick={close}
@@ -114,7 +126,7 @@ export function HomeSplash() {
           }`}
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-[#e4c48a]">
-            ❄ Aurea Joyas · Navidad ❄
+            🎄 Aurea Joyas · Navidad ✨
           </p>
           <h2
             id="home-splash-title"
