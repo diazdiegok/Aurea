@@ -14,7 +14,7 @@ export default function MiHistoriaPage() {
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(228,196,138,0.14), transparent 60%)",
+            "radial-gradient(ellipse 60% 40% at 50% 0%, #e7d3b888, transparent 60%), radial-gradient(ellipse 40% 30% at 100% 80%, #c9956a22, transparent 55%)",
         }}
       />
       <StoryLetter />

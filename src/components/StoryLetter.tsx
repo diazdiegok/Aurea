@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 function Line({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
     <Reveal delay={delay}>
-      <p className="text-[17px] leading-8 text-[#d4ccc3] sm:text-lg sm:leading-9">
+      <p className="text-[17px] leading-8 text-[#5c4a3d] sm:text-lg sm:leading-9">
         {children}
       </p>
     </Reveal>
@@ -16,7 +16,7 @@ function Line({ children, delay = 0 }: { children: ReactNode; delay?: number }) 
 function Emphasis({ children }: { children: ReactNode }) {
   return (
     <Reveal>
-      <p className="font-serif text-3xl leading-snug text-[#f6f1ea] sm:text-4xl">
+      <p className="font-serif text-3xl leading-snug text-[#4a3b30] sm:text-4xl">
         {children}
       </p>
     </Reveal>
@@ -61,13 +61,11 @@ export function StoryLetter() {
       />
 
       <div className="sm:pl-8">
-        <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#e4c48a]">
-          Mi historia
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a67c52]">
+          Mi historia 💫 ♥️
         </p>
-        <h1 className="mt-3 font-display text-6xl font-semibold tracking-[-0.05em] text-[#f6f1ea] sm:text-8xl">
-          Aurea
-        </h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-[#c9c0b6]">
+        <h1 className="mt-3 font-serif text-5xl text-[#4a3b30] sm:text-6xl">AUREA</h1>
+        <p className="mt-4 max-w-xl text-lg leading-8 text-[#6d5c4d]">
           Una historia para conservar lo que alguna vez fue parte de nosotros.
         </p>
 
@@ -123,7 +121,7 @@ export function StoryLetter() {
           </Emphasis>
 
           <Reveal>
-            <div className="space-y-3 border-l-2 border-[#e4c48a] pl-5 text-[17px] leading-8 text-[#d4ccc3] sm:text-lg sm:leading-9">
+            <div className="space-y-3 border-l-2 border-[#d4b896] pl-5 text-[17px] leading-8 text-[#5c4a3d] sm:text-lg sm:leading-9">
               <p>Es mi manera de convertir recuerdos en algo tangible.</p>
               <p>De darle una nueva vida a momentos que pasan demasiado rápido.</p>
               <p>
@@ -134,7 +132,7 @@ export function StoryLetter() {
           </Reveal>
 
           <Reveal>
-            <p className="font-serif text-2xl leading-snug text-[#f6f1ea] sm:text-3xl">
+            <p className="font-serif text-2xl leading-snug text-[#4a3b30] sm:text-3xl">
               Porque hay recuerdos que no queremos dejar atrás.
               <span className="mt-2 block">
                 Queremos llevarlos siempre con nosotros. ✨
@@ -143,9 +141,9 @@ export function StoryLetter() {
           </Reveal>
 
           <Reveal>
-            <div className="story-close rounded-[28px] bg-[#f6f1ea] px-6 py-8 text-[#070707] sm:px-8">
-              <p className="font-display text-5xl font-semibold tracking-[-0.04em]">Aurea.</p>
-              <p className="mt-3 text-lg leading-8 text-[#3d342c]">
+            <div className="story-close rounded-[28px] bg-[#4a3b30] px-6 py-8 text-[#f7f1ea] sm:px-8">
+              <p className="font-serif text-4xl">AUREA.</p>
+              <p className="mt-3 text-lg leading-8 text-[#f3e6d8]">
                 Joyas hechas con amor, para guardar lo que más amamos. 🤍
               </p>
             </div>

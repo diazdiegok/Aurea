@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
-import { PieceReel } from "@/components/PieceReel";
+import { HeroBrand } from "@/components/HeroBrand";
 import { SearchIcon } from "@/components/Icons";
 
 type Product = {
@@ -43,25 +43,19 @@ function displayPrice(product: Product) {
   return onSale ? product.salePrice! : product.price;
 }
 
-export function CatalogPage({
-  initialProducts = null,
-}: {
-  initialProducts?: Product[] | null;
-}) {
-  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
-  const [loading, setLoading] = useState(initialProducts == null);
+export function CatalogPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("Todos");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
 
   useEffect(() => {
-    if (initialProducts) return;
     fetch("/api/products")
       .then((r) => r.json())
-      .then((data) => setProducts(Array.isArray(data) ? data : []))
-      .catch(() => setProducts([]))
+      .then(setProducts)
       .finally(() => setLoading(false));
-  }, [initialProducts]);
+  }, []);
 
   const categories = useMemo(() => {
     const unique = [...new Set(products.map((p) => p.category).filter(Boolean))];
@@ -119,56 +113,65 @@ export function CatalogPage({
 
   return (
     <main>
-      <PieceReel />
+      <section className="relative overflow-hidden border-b border-[#e4d5c5] bg-[linear-gradient(165deg,#f3e8dc_0%,#f7f1ea_48%,#efe4d8_100%)]">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-50"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 80% 60% at 18% 18%, #d4b89655, transparent 55%), radial-gradient(ellipse 70% 50% at 92% 78%, #c9956a28, transparent 50%)",
+          }}
+        />
+        <div className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full bg-[#d4b896]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-[#a67c52]/10 blur-3xl" />
 
-      <section id="coleccion" className="mx-auto max-w-7xl scroll-mt-20 px-0 pb-20 pt-0 sm:px-6">
-        <Reveal className="px-5 pt-10 sm:px-0 sm:pt-14">
-          <div className="relative overflow-hidden rounded-[1.6rem] border border-[#e4c48a]/25 bg-gradient-to-r from-[#1c0e11] via-[#13110e] to-[#0f1c16] px-6 py-5 sm:px-8 sm:py-6">
+        <HeroBrand />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-0 pb-16 pt-0 sm:px-6 sm:pb-20 sm:pt-2">
+        <Reveal className="px-5 pt-8 sm:px-0 sm:pt-10">
+          <div className="relative overflow-hidden rounded-[1.5rem] border border-[#d4b896]/70 bg-gradient-to-r from-[#2c1518] via-[#3a1f1c] to-[#1d3025] px-6 py-5 text-[#f7f1ea] shadow-[0_18px_40px_-24px_rgba(74,59,48,0.55)] sm:px-8 sm:py-6">
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 50% 90% at 12% 50%, rgba(163,36,52,0.24), transparent 70%), radial-gradient(ellipse 45% 90% at 88% 50%, rgba(228,196,138,0.16), transparent 70%)",
+                  "radial-gradient(ellipse 45% 90% at 15% 50%, rgba(228,196,138,0.18), transparent 70%), radial-gradient(ellipse 45% 90% at 88% 50%, rgba(228,196,138,0.14), transparent 70%)",
               }}
               aria-hidden="true"
             />
             <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#e4c48a]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e4c48a]">
                   ❄ Edición Navideña 2026
                 </p>
-                <p className="mt-1 font-serif text-xl text-[#f6f1ea] sm:text-2xl">
+                <p className="mt-1 font-serif text-xl text-[#f7f1ea] sm:text-2xl">
                   Regalá un recuerdo eterno esta Navidad
                 </p>
               </div>
-              <span className="w-fit rounded-full border border-[#e4c48a]/35 bg-[#e4c48a]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#f0d7a8]">
+              <span className="w-fit rounded-full border border-[#e4c48a]/40 bg-[#e4c48a]/15 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f3dfb8]">
                 ✦ Cápsula Festiva
               </span>
             </div>
           </div>
         </Reveal>
 
-        <Reveal className="px-5 pb-2 pt-10 sm:px-0 sm:pt-12">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-[#e4c48a]">
-            Colección · Navidad
-          </p>
-          <h2 className="mt-3 font-display text-5xl font-semibold tracking-[-0.04em] text-[#f6f1ea] sm:text-7xl">
-            Las piezas
+        <Reveal className="px-5 pb-1 pt-8 text-center sm:px-0 sm:pt-10">
+          <h2 className="font-serif text-3xl text-[#4a3b30] sm:text-4xl">
+            Nuestras piezas
           </h2>
         </Reveal>
 
-        <div className="sticky top-[64px] z-30 border-b border-white/10 bg-[#070707]/90 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
-          <div className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 sm:py-8">
-            <div className="scrollbar-none flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
+        <div className="sticky top-[56px] z-30 border-b border-[#e4d5c5]/80 bg-[#f7f1ea]/95 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+          <div className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 sm:py-6">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-[13px] transition duration-300 ${
+                  className={`shrink-0 rounded-full px-4 py-2 text-[13px] transition duration-300 sm:px-5 sm:text-sm ${
                     sameCategory(category, cat)
-                      ? "bg-[#f6f1ea] text-[#070707]"
-                      : "text-[#b7aea4] ring-1 ring-white/15 hover:text-[#f6f1ea]"
+                      ? "bg-[#4a3b30] text-[#f7f1ea] shadow-[0_8px_18px_-10px_rgba(74,59,48,0.8)]"
+                      : "bg-white/70 text-[#6d5c4d] ring-1 ring-[#e4d5c5] hover:text-[#4a3b30] hover:ring-[#c9b29a]"
                   }`}
                 >
                   {cat}
@@ -178,7 +181,7 @@ export function CatalogPage({
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
                 aria-label="Ordenar piezas"
-                className="rounded-full border border-white/15 bg-[#111] px-3 py-2 text-[13px] text-[#f6f1ea] outline-none"
+                className="rounded-full border border-[#e4d5c5] bg-white/80 px-3 py-2 text-[13px] text-[#5c4a3d] outline-none focus:border-[#c9b29a]"
               >
                 <option value="featured">Destacadas</option>
                 <option value="price-asc">Precio: menor a mayor</option>
@@ -188,13 +191,13 @@ export function CatalogPage({
             </div>
             <label className="relative w-full shrink-0 sm:max-w-xs">
               <span className="sr-only">Buscar piezas</span>
-              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e4c48a]" />
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a67c52]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar"
-                className="w-full rounded-full border border-white/15 bg-[#111] py-2.5 pl-10 pr-4 text-sm text-[#f6f1ea] outline-none placeholder:text-[#8a7f74] focus:border-[#e4c48a]"
+                className="w-full rounded-full border border-[#e4d5c5] bg-white/80 py-2.5 pl-10 pr-4 text-sm text-[#4a3b30] outline-none placeholder:text-[#8a7b6e] focus:border-[#c9b29a] focus:ring-2 focus:ring-[#c9956a]/20"
               />
             </label>
           </div>
@@ -211,8 +214,8 @@ export function CatalogPage({
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/15 bg-white/5 p-12 text-center">
-              <p className="font-display text-3xl text-[#f6f1ea]">
+            <div className="rounded-3xl border border-dashed border-[#d4b896] bg-white/50 p-12 text-center">
+              <p className="font-serif text-2xl text-[#4a3b30]">
                 {query.trim() || category !== "Todos"
                   ? "No encontramos piezas con esa búsqueda"
                   : "Pronto vas a ver productos acá"}
@@ -224,7 +227,7 @@ export function CatalogPage({
                     setQuery("");
                     setCategory("Todos");
                   }}
-                  className="mt-4 rounded-full bg-[#f6f1ea] px-5 py-2 text-sm text-[#070707]"
+                  className="mt-4 rounded-full bg-[#4a3b30] px-5 py-2 text-sm text-white"
                 >
                   Ver toda la colección
                 </button>

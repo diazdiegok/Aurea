@@ -1,56 +1,39 @@
-import Link from "next/link";
 import { SITE } from "@/lib/config";
 import { InstagramLink } from "@/components/InstagramLink";
 import { InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
-const LINKS = [
-  { href: "/", label: "Productos" },
-  { href: "/joyas-cenizas", label: "Joyas con cenizas" },
-  { href: "/mi-historia", label: "Historia" },
-  { href: "/contacto", label: "Contacto" },
-  { href: "/mi-pedido", label: "Mi pedido" },
-];
-
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#e4c48a]/20 bg-[#070707]">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.32em] text-[#e4c48a]">
-          ❄ Felices Fiestas · Edición Navideña ❄
-        </p>
-        <p className="font-display text-[18vw] font-semibold leading-none tracking-[-0.06em] text-[#f6f1ea] sm:text-8xl">
-          Aurea
-        </p>
-        <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-serif text-2xl text-[#d9d0c6]">{SITE.manifesto}</p>
-            <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#b7aea4]">
-              {LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className="hover:text-[#f6f1ea]">
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href={`https://wa.me/${SITE.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contactar por WhatsApp"
-              className="btn-press inline-flex h-11 items-center gap-2 rounded-full bg-[#f6f1ea] px-5 text-sm font-medium text-[#070707] hover:bg-white"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </a>
-            <InstagramLink
-              aria-label="Seguir en Instagram"
-              className="btn-press inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-medium text-[#f6f1ea] hover:border-[#e4c48a]"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              Instagram
-            </InstagramLink>
-          </div>
+    <footer className="mt-auto border-t border-[#e4d5c5] bg-[#efe4d8]/70">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-10 text-center sm:flex-row sm:justify-between sm:px-6 sm:text-left">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8b1e2d]">
+            ❄ Felices Fiestas · Edición Navideña ❄
+          </p>
+          <p className="mt-1 font-serif text-xl tracking-[0.08em] text-[#4a3b30]">
+            {SITE.name}
+          </p>
+          <p className="mt-1 text-sm text-[#6d5c4d]">{SITE.subtitle}</p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={`https://wa.me/${SITE.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp"
+            className="btn-press inline-flex h-11 items-center gap-2 rounded-full bg-[#4a3b30] px-5 text-sm font-medium text-[#f7f1ea] hover:bg-[#5c4a3d]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp
+          </a>
+          <InstagramLink
+            aria-label="Seguir en Instagram"
+            className="btn-press inline-flex h-11 items-center gap-2 rounded-full border border-[#c9b29a] bg-white/50 px-5 text-sm font-medium text-[#4a3b30] hover:bg-white"
+          >
+            <InstagramIcon className="h-4 w-4" />
+            Instagram
+          </InstagramLink>
         </div>
       </div>
     </footer>
