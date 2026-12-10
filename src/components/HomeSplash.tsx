@@ -16,9 +16,10 @@ export function HomeSplash() {
   const pathname = usePathname();
   const [splash, setSplash] = useState<Splash | null>(null);
   const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    if (pathname.startsWith("/admin")) {
+    if (pathname !== "/" || dismissed) {
       setOpen(false);
       return;
     }
@@ -37,9 +38,10 @@ export function HomeSplash() {
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, dismissed]);
 
   function close() {
+    setDismissed(true);
     setOpen(false);
   }
 
@@ -77,10 +79,16 @@ export function HomeSplash() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(228,196,138,0.28), transparent 60%)",
+              "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(228,196,138,0.3), transparent 60%), radial-gradient(ellipse 65% 45% at 50% 100%, rgba(139,30,45,0.28), transparent 65%)",
           }}
           aria-hidden
         />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-3.5 text-sm text-[#e4c48a]/55"
+        >
+          ❄
+        </span>
         <button
           type="button"
           onClick={close}
@@ -106,7 +114,7 @@ export function HomeSplash() {
           }`}
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-[#e4c48a]">
-            Aurea Joyas
+            ❄ Aurea Joyas · Navidad ❄
           </p>
           <h2
             id="home-splash-title"

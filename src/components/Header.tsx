@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/config";
@@ -10,9 +9,9 @@ import { CartIcon, TruckIcon } from "@/components/Icons";
 
 const NAV = [
   { href: "/", label: "Productos" },
-  { href: "/joyas-cenizas", label: "Joyas con cenizas de cremación" },
+  { href: "/joyas-cenizas", label: "Cenizas" },
+  { href: "/mi-historia", label: "Historia" },
   { href: "/contacto", label: "Contacto" },
-  { href: "/mi-historia", label: "Mi historia 💫 ♥️" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
@@ -24,6 +23,7 @@ export function Header() {
   const { count, openCart } = useCart();
   const pathname = usePathname();
   const [pop, setPop] = useState(false);
+  const [solid, setSolid] = useState(pathname !== "/");
 
   useEffect(() => {
     if (count <= 0) return;
@@ -32,65 +32,61 @@ export function Header() {
     return () => window.clearTimeout(t);
   }, [count]);
 
+  useEffect(() => {
+    if (pathname !== "/") {
+      setSolid(true);
+      return;
+    }
+    const onScroll = () => {
+      const reel = document.querySelector(".piece-reel");
+      if (!reel) {
+        setSolid(false);
+        return;
+      }
+      setSolid(reel.getBoundingClientRect().bottom < 72);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  const onStory = pathname === "/" && !solid;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e4d5c5]/70 bg-[#f7f1ea]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
-        <Link
-          href="/"
-          className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
-          aria-label={SITE.brandFull}
-        >
-          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#faf6f1] ring-1 ring-[#d4b896]/55 sm:h-11 sm:w-11">
-            <Image
-              src="/logo-header.webp"
-              alt=""
-              fill
-              className="object-contain p-[1px]"
-              sizes="44px"
-              unoptimized
-            />
+    <header
+      className={`top-0 z-40 border-b backdrop-blur-xl ${
+        pathname === "/" ? "fixed inset-x-0" : "sticky"
+      } ${
+        onStory
+          ? "border-black/10 bg-[#f3eee4]/80"
+          : "border-white/10 bg-[#070707]/85"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={SITE.brandFull}>
+          <span
+            className={`font-display text-[15px] font-semibold tracking-[0.28em] ${
+              onStory ? "text-[#1a1612]" : "text-[#f6f1ea]"
+            }`}
+          >
+            AUREA
           </span>
-          <span className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#a67c52] transition duration-300 group-hover:tracking-[0.32em] sm:text-[11px]">
-              {SITE.tagline}
-            </p>
+          <span
+            className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] md:inline-flex ${
+              onStory
+                ? "border-[#8b1e2d]/30 bg-[#8b1e2d]/10 text-[#7a1c28]"
+                : "border-[#e4c48a]/35 bg-[#8b1e2d]/25 text-[#f0d7a8]"
+            }`}
+          >
+            <span aria-hidden="true">❄</span>
+            Navidad
           </span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <Link
-            href="/mi-pedido"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e4d5c5] bg-white/80 px-2.5 py-2 text-[#5c4a3d] transition hover:border-[#c9b29a] hover:text-[#4a3b30] sm:gap-2 sm:px-4"
-            aria-label="Consultar mi pedido"
-          >
-            <TruckIcon className="h-4 w-4 shrink-0" />
-            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.12em] sm:inline sm:text-xs">
-              Consultar mi pedido
-            </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] sm:hidden">
-              Pedido
-            </span>
-          </Link>
-          <button
-            type="button"
-            onClick={openCart}
-            aria-label="Abrir carrito"
-            className={`btn-press relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4a3b30] text-[#f7f1ea] hover:bg-[#5c4a3d] ${
-              pop ? "animate-cart-pop" : ""
-            }`}
-          >
-            <CartIcon className="h-5 w-5" />
-            {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#a67c52] px-1 text-[11px] font-bold text-white shadow-sm">
-                {count}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      <nav aria-label="Secciones" className="border-t border-[#e4d5c5]/70">
-        <div className="mx-auto flex max-w-6xl items-stretch gap-1 overflow-x-auto px-2 sm:justify-center sm:px-6">
+        <nav
+          aria-label="Secciones"
+          className="scrollbar-none flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+        >
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -98,18 +94,54 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`shrink-0 border-b-2 px-3 py-2.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] uppercase tracking-[0.16em] transition sm:px-4 ${
                   active
-                    ? "border-[#a67c52] text-[#4a3b30]"
-                    : "border-transparent text-[#6d5c4d] hover:border-[#d4b896] hover:text-[#4a3b30]"
+                    ? onStory
+                      ? "bg-[#1a1612] text-[#f3eee4]"
+                      : "bg-white text-[#070707]"
+                    : onStory
+                      ? "text-[#5c5348] hover:text-[#1a1612]"
+                      : "text-[#b7aea4] hover:text-[#f6f1ea]"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/mi-pedido"
+            className={`inline-flex h-10 items-center gap-2 rounded-full border px-3 transition sm:px-4 ${
+              onStory
+                ? "border-black/15 text-[#1a1612] hover:border-[#8a7350]"
+                : "border-white/15 text-[#f6f1ea] hover:border-[#e4c48a] hover:text-[#e4c48a]"
+            }`}
+            aria-label="Consultar mi pedido"
+          >
+            <TruckIcon className="h-4 w-4" />
+            <span className="hidden text-[11px] uppercase tracking-[0.14em] sm:inline">
+              Pedido
+            </span>
+          </Link>
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label="Abrir carrito"
+            className={`btn-press relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#e4c48a] text-[#070707] hover:bg-[#f0d7a8] ${
+              pop ? "animate-cart-pop" : ""
+            }`}
+          >
+            <CartIcon className="h-4 w-4" />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-[#070707]">
+                {count}
+              </span>
+            )}
+          </button>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

@@ -22,7 +22,7 @@ export default function MiPedidoPage() {
       <section className="relative mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
         <Link
           href="/"
-          className="text-sm text-[#8a7b6e] transition hover:text-[#4a3b30]"
+          className="text-sm text-[#b7aea4] transition hover:text-[#f6f1ea]"
         >
           ← Volver al catálogo
         </Link>
@@ -32,13 +32,13 @@ export default function MiPedidoPage() {
             <TruckIcon className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a67c52]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#e4c48a]">
               Seguimiento
             </p>
-            <h1 className="mt-1 font-serif text-3xl text-[#4a3b30] sm:text-4xl">
+            <h1 className="mt-1 font-display text-4xl font-semibold tracking-[-0.04em] text-[#f6f1ea] sm:text-5xl">
               Consultar mi pedido
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#6d5c4d] sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-[#c9c0b6] sm:text-base">
               Ingresá el N° de orden y el correo con el que finalizaste la compra
               para ver el estado, el detalle y el seguimiento del envío.
             </p>

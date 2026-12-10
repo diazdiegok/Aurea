@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { HomeSplash } from "@/components/HomeSplash";
+import { ChristmasSnow } from "@/components/ChristmasSnow";
 import { SITE, getBaseUrl } from "@/lib/config";
 import "./globals.css";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <CartDrawer />
+          <ChristmasSnow />
           <HomeSplash />
         </CartProvider>
       </body>
