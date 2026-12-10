@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     images: ["/logo.webp"],
   },
   other: {
-    "supported-color-schemes": "dark",
+    "supported-color-schemes": "light",
   },
 };
 
 export const viewport = {
-  themeColor: "#070707",
-  colorScheme: "dark",
+  themeColor: "#f7f1ea",
+  colorScheme: "only light",
 };
 
 export default function RootLayout({
@@ -54,9 +54,9 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${serif.variable} ${sans.variable} ${display.variable} h-full`}
-      style={{ colorScheme: "dark", backgroundColor: "#070707" }}
+      style={{ colorScheme: "only light", backgroundColor: "#f7f1ea" }}
     >
-      <body className="flex min-h-full flex-col bg-[#070707] font-sans text-[#f6f1ea] antialiased">
+      <body className="flex min-h-full flex-col bg-[#f7f1ea] font-sans text-[#4a3b30] antialiased">
         <CartProvider>
           <Header />
           {children}
