@@ -140,32 +140,6 @@ export function CatalogPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-0 pb-16 pt-0 sm:px-6 sm:pb-20 sm:pt-2">
-        <Reveal className="px-5 pt-8 sm:px-0 sm:pt-10">
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-[#d4b896]/70 bg-gradient-to-r from-[#2c1518] via-[#3a1f1c] to-[#1d3025] px-6 py-5 text-[#f7f1ea] shadow-[0_18px_40px_-24px_rgba(74,59,48,0.55)] sm:px-8 sm:py-6">
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 45% 90% at 15% 50%, rgba(228,196,138,0.18), transparent 70%), radial-gradient(ellipse 45% 90% at 88% 50%, rgba(228,196,138,0.14), transparent 70%)",
-              }}
-              aria-hidden="true"
-            />
-            <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e4c48a]">
-                  ❄ Edición Navideña 2026
-                </p>
-                <p className="mt-1 font-serif text-xl text-[#f7f1ea] sm:text-2xl">
-                  Regalá un recuerdo eterno esta Navidad
-                </p>
-              </div>
-              <span className="w-fit rounded-full border border-[#e4c48a]/40 bg-[#e4c48a]/15 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f3dfb8]">
-                ✦ Cápsula Festiva
-              </span>
-            </div>
-          </div>
-        </Reveal>
-
         <Reveal className="px-5 pb-1 pt-8 text-center sm:px-0 sm:pt-10">
           <h2 className="font-serif text-3xl text-[#4a3b30] sm:text-4xl">
             Nuestras piezas
