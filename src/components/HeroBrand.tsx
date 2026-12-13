@@ -6,7 +6,7 @@ import { SITE } from "@/lib/config";
 import { InstagramLink } from "@/components/InstagramLink";
 import { InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
-const HERO_TITLE = `${SITE.name} | Joyas de leche materna`;
+const HERO_TITLE = "Joyas de leche materna";
 
 export function HeroBrand() {
   const [typed, setTyped] = useState("");
@@ -72,11 +72,7 @@ export function HeroBrand() {
       </div>
 
       <div className="text-center md:text-left">
-        <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#8b1e2d]/20 bg-[#8b1e2d]/8 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b1e2d]">
-          <span>✨</span>
-          Especial Fiestas 2026
-          <span>❄️</span>
-        </p>
+        
         <h1
           className="font-serif text-[2.4rem] leading-[1] tracking-[0.02em] text-[#4a3b30] sm:text-5xl md:text-6xl"
           aria-label={HERO_TITLE}
