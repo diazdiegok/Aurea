@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { StoryLetter } from "@/components/StoryLetter";
 
 export const metadata: Metadata = {
-  title: "Mi historia | Aurea Joyas ADN",
+  title: "Mi historia | Aurea - Joyas de leche materna y ADN",
   description:
-    "AUREA nació para convertir recuerdos en una joya. La historia detrás de las piezas hechas con amor.",
+    "Aurea nació para convertir recuerdos en una joya. Conocé la historia detrás de nuestras joyas de leche materna y ADN, hechas con amor en Paraná, Entre Ríos.",
+  alternates: { canonical: "/mi-historia" },
 };
 
 export default function MiHistoriaPage() {

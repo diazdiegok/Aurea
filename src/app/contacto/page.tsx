@@ -5,9 +5,10 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Contacto | Aurea Joyas ADN",
+  title: "Contacto | Aurea - Joyas de leche materna y ADN en Paraná",
   description:
-    "Escribinos por WhatsApp, Instagram o el formulario de contacto de Aurea Joyas ADN.",
+    "Escribinos por WhatsApp, Instagram o el formulario para consultar por tu joya de leche materna, ADN o cenizas. Paraná, Entre Ríos, con envíos a todo el país.",
+  alternates: { canonical: "/contacto" },
 };
 
 export default function ContactoPage() {

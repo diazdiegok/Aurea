@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Envíos | Aurea",
+  title: "Envíos a todo Argentina | Aurea - Joyas de leche materna y ADN",
   description:
-    "Enviá tus materiales sin costo con etiqueta de Correo Argentino y recibí tu joya de leche materna y ADN en tu domicilio, desde cualquier punto del país.",
+    "Envío gratis de tus muestras con etiqueta de Correo Argentino y entrega de tu joya de leche materna en tu domicilio, desde cualquier punto del país.",
+  alternates: { canonical: "/envios-y-entregas" },
 };
 
 const steps = [

@@ -61,7 +61,7 @@ export function HeroBrand() {
           <div className="relative h-full w-full">
             <Image
               src="/logo-hero.webp"
-              alt="Aurea Joyas ADN"
+              alt="Aurea - Joyas de leche materna y ADN, logo"
               fill
               className="object-contain p-1"
               sizes="(max-width: 640px) 208px, (max-width: 768px) 256px, 288px"
@@ -81,9 +81,9 @@ export function HeroBrand() {
         
         <h1
           className="font-serif text-[2.4rem] leading-[1] tracking-[0.02em] text-[#4a3b30] sm:text-5xl md:text-6xl"
-          aria-label={HERO_TITLE}
         >
-          <span>{typed}</span>
+          <span className="sr-only">{HERO_TITLE}</span>
+          <span aria-hidden="true">{typed}</span>
           <span
             className={`ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] align-baseline ${
               christmas ? "bg-[#8b1e2d]" : "bg-[#a67c52]"

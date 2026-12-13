@@ -3,9 +3,16 @@ import { ClientGallery } from "@/components/ClientGallery";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Joyas de leche materna y ADN | Aurea",
+  title: "Joyas de leche materna y ADN en plata 925 | Aurea - Paraná",
   description:
-    "Un recuerdo único, transformado en una joya para toda la vida. Joyas artesanales personalizadas con leche materna y pequeñas muestras de ADN.",
+    "Creamos joyas de leche materna personalizadas en plata 925: dijes, anillos y charms con leche materna, cabello, cordón umbilical o cenizas. Artesanales, a pedido y con envíos a todo Argentina.",
+  alternates: { canonical: "/joyas-leche-materna-adn" },
+  openGraph: {
+    title: "Joyas de leche materna y ADN en plata 925 | Aurea",
+    description:
+      "Un recuerdo único, transformado en una joya para toda la vida. Joyas de leche materna personalizadas en plata 925.",
+    url: "/joyas-leche-materna-adn",
+  },
 };
 
 const options = [

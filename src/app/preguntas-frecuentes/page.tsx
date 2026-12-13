@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Preguntas frecuentes | Aurea",
+  title: "Preguntas frecuentes sobre joyas de leche materna | Aurea",
   description:
-    "Resolvé tus dudas sobre nuestras joyas de leche materna y ADN: materiales, diseño, envíos, tiempos de elaboración, cuidados y más.",
+    "Resolvé tus dudas sobre joyas de leche materna y ADN: cuánta leche necesitás, qué muestras podés usar, tiempos de elaboración, cuidados y envíos.",
+  alternates: { canonical: "/preguntas-frecuentes" },
 };
 
 const faqs: FaqItem[] = [
@@ -83,6 +86,7 @@ const faqs: FaqItem[] = [
 export default function PreguntasFrecuentesPage() {
   return (
     <main className="relative">
+      <JsonLd data={faqJsonLd(faqs)} />
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { AshesShowcase } from "@/components/AshesShowcase";
 
 export const metadata: Metadata = {
-  title: "Joyas con cenizas de cremación | Aurea Joyas ADN",
+  title: "Joyas con cenizas de cremación en plata 925 | Aurea - Paraná",
   description:
-    "Cada recuerdo merece convertirse en algo eterno. Joyas hechas con cenizas de cremación, con cuidado, respeto y amor.",
+    "Joyas con cenizas de cremación hechas a mano en plata 925, con cuidado, respeto y amor. Dijes y anillos personalizados. Envíos a todo Argentina.",
+  alternates: { canonical: "/joyas-cenizas" },
 };
 
 const paragraphs = [
