@@ -13,7 +13,7 @@ const NAV = [
   { href: "/joyas-leche-materna-adn", label: "Joyas de leche materna y ADN" },
   { href: "/joyas-cenizas", label: "Joyas con cenizas de cremación" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
-  { href: "/envios-y-entregas", label: "Envíos y entregas" },
+  { href: "/envios-y-entregas", label: "Envíos" },
   { href: "/mi-historia", label: "Mi historia" },
   { href: "/contacto", label: "Contacto" },
 ] as const;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Envíos y entregas | Aurea",
+  title: "Envíos | Aurea",
   description:
     "Enviá tus materiales sin costo con etiqueta de Correo Argentino y recibí tu joya de leche materna y ADN en tu domicilio, desde cualquier punto del país.",
 };
@@ -30,7 +30,7 @@ export default function EnviosYEntregasPage() {
 
       <article className="relative mx-auto max-w-3xl px-5 py-10 sm:px-6 sm:py-14">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a67c52]">
-          Envíos y entregas
+          Envíos
         </p>
         <h1 className="mt-3 font-serif text-4xl leading-tight text-[#4a3b30] sm:text-5xl">
           ¡Tu recuerdo llega hasta nosotras y tu joya vuelve a vos! 🤍
