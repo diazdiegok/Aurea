@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ClientGallery } from "@/components/ClientGallery";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Joyas leche materna y ADN | Aurea",
+  title: "Joyas de leche materna y ADN | Aurea",
   description:
     "Un recuerdo único, transformado en una joya para toda la vida. Joyas artesanales personalizadas con leche materna y pequeñas muestras de ADN.",
 };
@@ -62,7 +62,7 @@ export default function JoyasLecheMaternaAdnPage() {
 
       <article className="relative mx-auto max-w-3xl px-5 py-10 sm:px-6 sm:py-14">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a67c52]">
-          Joyas leche materna y ADN
+          Joyas de leche materna y ADN
         </p>
         <h1 className="mt-3 font-serif text-4xl leading-tight text-[#4a3b30] sm:text-5xl">
           Un recuerdo único, transformado en una joya para toda la vida.
@@ -149,22 +149,7 @@ export default function JoyasLecheMaternaAdnPage() {
           Algunas de las piezas que creamos y que ya llegaron a manos de
           nuestras clientas.
         </p>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-          {gallery.map((photo) => (
-            <li
-              key={photo.src}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#e4d5c5] bg-white/70 shadow-[0_14px_30px_-22px_rgba(74,59,48,0.6)]"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 640px) 50vw, 240px"
-                className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
-              />
-            </li>
-          ))}
-        </ul>
+        <ClientGallery photos={gallery} />
 
         <p className="mt-12 font-serif text-xl leading-snug text-[#4a3b30] sm:text-2xl">
           Tu historia es única. Tu joya también debería serlo.
