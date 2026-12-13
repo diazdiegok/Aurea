@@ -94,11 +94,16 @@ export function HeroBrand() {
           <p className="mx-auto mt-5 max-w-md font-serif text-xl leading-snug text-[#5c4a3d] md:mx-0 md:text-2xl">
             {SITE.manifesto}
           </p>
-          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b1e2d]">
-            Leche materna | Cabello | Cenizas | ADN.
+          <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-[#5c4a3d] md:mx-0 md:text-base">
+            Creamos joyas personalizadas en plata con leche materna y ADN,
+            conservando tus recuerdos más especiales en piezas únicas,
+            elaboradas artesanalmente.
+          </p>
+          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b1e2d]">
+            Leche materna | Cabello | Cordón umbilical | Cenizas
           </p>
           <p className="mt-2 text-sm text-[#5c4a3d]">
-            Paraná, Entre Ríos | Envíos a todo el país.
+            Paraná, Entre Ríos · Envíos a todo Argentina
           </p>
 
           <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:justify-center md:justify-start">

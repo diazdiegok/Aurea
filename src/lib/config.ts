@@ -6,7 +6,7 @@ export const SITE = {
   contactEmail: "aureajoyasadn@gmail.com",
   tagline: "Joyas ADN",
   subtitle: "Accesorios y box personalizados",
-  manifesto: "Joyas que conservan una historia para toda la vida.",
+  manifesto: "Cada historia merece convertirse en un recuerdo para siempre.",
   whatsapp: "5493435001061",
   instagramHandle: "aurea.joyasadn",
   instagram: "https://www.instagram.com/aurea.joyasadn",

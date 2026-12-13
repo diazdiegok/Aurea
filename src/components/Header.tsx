@@ -10,7 +10,7 @@ import { CartIcon, TruckIcon } from "@/components/Icons";
 
 const NAV = [
   { href: "/", label: "Productos" },
-  { href: "/joyas-leche-materna-adn", label: "Joyas leche materna y ADN" },
+  { href: "/joyas-leche-materna-adn", label: "Joyas de leche materna y ADN" },
   { href: "/joyas-cenizas", label: "Joyas con cenizas de cremación" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
   { href: "/envios-y-entregas", label: "Envíos y entregas" },
