@@ -4,10 +4,55 @@ import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 export const metadata: Metadata = {
   title: "Preguntas frecuentes | Aurea",
   description:
-    "Resolvé tus dudas sobre las joyas de leche materna: tiempos de elaboración, cuidados, regalos y cómo consultar modelos y precios.",
+    "Resolvé tus dudas sobre nuestras joyas de leche materna y ADN: materiales, diseño, envíos, tiempos de elaboración, cuidados y más.",
 };
 
 const faqs: FaqItem[] = [
+  {
+    question: "¿Qué son las joyas de leche materna y ADN?",
+    answer:
+      "Son piezas de joyería personalizadas que permiten conservar recuerdos especiales de la maternidad y de la historia familiar. En ÁUREA transformamos leche materna y pequeñas muestras de ADN en joyas artesanales, creando diseños únicos y llenos de significado.",
+  },
+  {
+    question: "¿Cuánta leche materna necesito para realizar mi joya?",
+    answer:
+      "Necesitamos solamente 3 ml de leche materna para comenzar a elaborar tu recuerdo. Es una pequeña cantidad que nos permite trabajar en la creación de tu pieza personalizada.",
+  },
+  {
+    question: "¿Qué muestras de ADN puedo incorporar?",
+    answer:
+      "Podés elegir entre diferentes recuerdos, como cabello de tu bebé, cordón umbilical y otros materiales que trabajamos en el taller. También podemos asesorarte para combinar diferentes elementos en un mismo diseño.",
+  },
+  {
+    question: "¿Puedo elegir el diseño de mi joya?",
+    answer:
+      "¡Por supuesto! En ÁUREA cada joya se personaliza a gusto del cliente. Podés elegir el modelo de la pieza en plata y también cómo querés que sea su diseño interior. Buscamos que cada creación represente tu historia y tus preferencias.",
+  },
+  {
+    question: "¿Puedo combinar leche materna con cabello o cordón umbilical?",
+    answer:
+      "¡Sí! Podés crear una composición que combine diferentes recuerdos. Por ejemplo, leche materna y cabello de tu bebé en una misma joya. La composición se coordina previamente para adaptar el diseño al modelo elegido.",
+  },
+  {
+    question: "¿Las joyas son de plata?",
+    answer:
+      "Sí, trabajamos con diferentes modelos de joyas en plata. Podés elegir la pieza que más te guste dentro de nuestro catálogo y personalizarla para convertirla en un recuerdo único.",
+  },
+  {
+    question: "¿Las joyas se elaboran artesanalmente?",
+    answer:
+      "Sí. Cada pieza se trabaja de manera personalizada y a pedido. No se trata de una producción en serie: cada joya se prepara especialmente según los materiales y el diseño elegido por cada cliente.",
+  },
+  {
+    question: "¿Cómo comienzo a realizar mi pedido?",
+    answer:
+      "¡Es muy sencillo! Primero elegís el modelo de joya que te gustaría tener. Luego coordinamos la personalización, te indicamos cómo preparar y enviar los materiales necesarios y comenzamos a trabajar en tu recuerdo.",
+  },
+  {
+    question: "¿Realizan envíos a otras provincias?",
+    answer:
+      "¡Sí! Estamos en Paraná, Entre Ríos, y realizamos envíos a diferentes puntos de Argentina para que puedas encargar tu joya desde cualquier lugar del país.",
+  },
   {
     question: "¿Cuánto demora la elaboración?",
     answer:
@@ -51,8 +96,14 @@ export default function PreguntasFrecuentesPage() {
           Tus dudas, resueltas
         </p>
         <h1 className="mt-3 font-serif text-4xl leading-tight text-[#4a3b30] sm:text-5xl">
-          Preguntas frecuentes
+          Preguntas frecuentes sobre nuestras joyas de leche materna y ADN
         </h1>
+        <p className="mt-6 text-[16px] leading-7 text-[#5c4a3d] sm:text-[17px] sm:leading-8">
+          Queremos que disfrutes cada parte de la experiencia de crear tu joya.
+          Por eso, respondemos las preguntas más frecuentes para que conozcas
+          cómo trabajamos y cómo podés conservar tus recuerdos de una manera
+          única.
+        </p>
 
         <div className="mt-8">
           <FaqAccordion items={faqs} />
