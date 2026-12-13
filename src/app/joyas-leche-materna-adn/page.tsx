@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -31,6 +32,18 @@ const materials = [
     title: "Una pequeña muestra de ADN",
     text: "puede ser cabello, cordón umbilical u otro material que trabajemos en el taller, según el diseño elegido.",
   },
+];
+
+const gallery = [
+  { src: "/images/clientas/regalo-corazon.webp", alt: "Dije de corazón con leche materna, un regalo del corazón" },
+  { src: "/images/clientas/dije-corazon-leche.webp", alt: "Dije de corazón de plata con leche materna" },
+  { src: "/images/clientas/feliz-dia-mama.webp", alt: "Dije de lactancia materna regalado para el Día de la Madre" },
+  { src: "/images/clientas/dije-rectangular.webp", alt: "Dije rectangular de plata con leche materna" },
+  { src: "/images/clientas/dije-gota.webp", alt: "Dije en forma de gota con leche materna" },
+  { src: "/images/clientas/dije-redondo-corazon.webp", alt: "Dije redondo con leche materna y un corazón de cabello" },
+  { src: "/images/clientas/dije-corazon-pelito.webp", alt: "Dije de corazón con leche materna y detalle de ADN" },
+  { src: "/images/clientas/anillo-inicial.webp", alt: "Anillo de plata con leche materna e inicial" },
+  { src: "/images/clientas/charm-clienta.webp", alt: "Clienta con su joya de leche materna en un collar con charm" },
 ];
 
 const bodyText = "text-[16px] leading-7 text-[#5c4a3d] sm:text-[17px] sm:leading-8";
@@ -129,7 +142,31 @@ export default function JoyasLecheMaternaAdnPage() {
           poder llevar siempre con vos.
         </p>
 
-        <p className="mt-8 font-serif text-xl leading-snug text-[#4a3b30] sm:text-2xl">
+        <h2 className={`mt-14 ${heading}`}>
+          Joyas que ya cuentan una historia
+        </h2>
+        <p className={`mt-3 ${bodyText}`}>
+          Algunas de las piezas que creamos y que ya llegaron a manos de
+          nuestras clientas.
+        </p>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {gallery.map((photo) => (
+            <li
+              key={photo.src}
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#e4d5c5] bg-white/70 shadow-[0_14px_30px_-22px_rgba(74,59,48,0.6)]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 50vw, 240px"
+                className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-12 font-serif text-xl leading-snug text-[#4a3b30] sm:text-2xl">
           Tu historia es única. Tu joya también debería serlo.
         </p>
 

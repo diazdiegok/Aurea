@@ -65,12 +65,26 @@ async function removeFromPromotions(name: string) {
   }
 }
 
+const DEFAULT_CATEGORIES = ["Joyas personalizadas"];
+
+async function ensureDefaultCategories() {
+  for (const name of DEFAULT_CATEGORIES) {
+    const found = await db.category.findUnique({ where: { name } });
+    if (!found) {
+      await db.category.create({
+        data: { name, slug: await uniqueSlug(name) },
+      });
+    }
+  }
+}
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
   await syncFromProducts();
+  await ensureDefaultCategories();
 
   const categories = await db.category.findMany({
     orderBy: [{ order: "asc" }, { name: "asc" }],
