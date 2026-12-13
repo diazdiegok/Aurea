@@ -8,6 +8,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
     unoptimized: false,
   },
+  // La dirección vieja de Render redirige al dominio propio.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "aurea-isyq.onrender.com" }],
+        destination: "https://www.aureajoyas.com.ar/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
