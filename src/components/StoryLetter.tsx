@@ -62,7 +62,7 @@ export function StoryLetter() {
 
       <div className="sm:pl-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#a67c52]">
-          Mi historia 💫 ♥️
+          Mi historia
         </p>
         <h1 className="mt-3 font-serif text-5xl text-[#4a3b30] sm:text-6xl">AUREA</h1>
         <p className="mt-4 max-w-xl text-lg leading-8 text-[#6d5c4d]">

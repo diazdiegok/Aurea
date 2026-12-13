@@ -13,8 +13,9 @@ const NAV = [
   { href: "/joyas-leche-materna-adn", label: "Joyas leche materna y ADN" },
   { href: "/joyas-cenizas", label: "Joyas con cenizas de cremación" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
+  { href: "/envios-y-entregas", label: "Envíos y entregas" },
+  { href: "/mi-historia", label: "Mi historia" },
   { href: "/contacto", label: "Contacto" },
-  { href: "/mi-historia", label: "Mi historia 💫 ♥️" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
