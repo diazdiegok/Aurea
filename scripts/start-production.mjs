@@ -37,5 +37,15 @@ try {
   console.warn("No se pudieron aplicar fixes de fotos.");
 }
 
+console.log("Cargando Joyas personalizadas...");
+try {
+  execSync("npx tsx prisma/seed-personalizadas.mts", {
+    stdio: "inherit",
+    cwd: root,
+  });
+} catch {
+  console.warn("No se pudo cargar Joyas personalizadas.");
+}
+
 console.log("Iniciando servidor...");
 execSync("npx next start", { stdio: "inherit", cwd: root });

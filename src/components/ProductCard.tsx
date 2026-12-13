@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { formatPrice } from "@/lib/whatsapp";
 import { useCart } from "@/context/CartContext";
+import { SITE } from "@/lib/config";
 import { ProductImageLightbox } from "@/components/ProductImageLightbox";
 import { RocketIcon } from "@/components/Icons";
 
@@ -40,6 +41,10 @@ export function ProductCard({
   const displayPrice = onSale ? product.salePrice! : product.price;
   const showFreeShipping = product.freeShipping !== false;
   const showTwoForOne = Boolean(product.twoForOne);
+  const consultOnly = product.price <= 0;
+  const consultUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+    `Hola! Quiero consultar por: ${product.name}`
+  )}`;
 
   function handleAdd() {
     addItem({
@@ -155,7 +160,11 @@ export function ProductCard({
 
           <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#efe4d8] pt-3.5">
             <div>
-              {onSale ? (
+              {consultOnly ? (
+                <p className="font-serif text-xl font-medium tracking-wide text-[#4a3b30]">
+                  Consultar precio
+                </p>
+              ) : onSale ? (
                 <>
                   <p className="text-sm text-[#9a8b7e] line-through decoration-[#c45c26]/70">
                     {formatPrice(product.price)}
@@ -176,15 +185,26 @@ export function ProductCard({
                 </p>
               )}
             </div>
-            <button
-              type="button"
-              onClick={handleAdd}
-              className={`btn-press rounded-full px-4 py-2.5 text-sm font-medium text-[#f7f1ea] ${
-                added ? "animate-added bg-[#a67c52]" : "bg-[#4a3b30] hover:bg-[#5c4a3d]"
-              }`}
-            >
-              {added ? "Agregado ✓" : "Agregar"}
-            </button>
+            {consultOnly ? (
+              <a
+                href={consultUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press rounded-full bg-[#8b1e2d] px-4 py-2.5 text-sm font-medium text-[#fdf5e6] hover:bg-[#701623]"
+              >
+                Consultar
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdd}
+                className={`btn-press rounded-full px-4 py-2.5 text-sm font-medium text-[#f7f1ea] ${
+                  added ? "animate-added bg-[#a67c52]" : "bg-[#4a3b30] hover:bg-[#5c4a3d]"
+                }`}
+              >
+                {added ? "Agregado ✓" : "Agregar"}
+              </button>
+            )}
           </div>
         </div>
       </article>
