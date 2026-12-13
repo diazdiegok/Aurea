@@ -24,7 +24,7 @@ export const SITE = {
 } as const;
 
 /** URL pública de producción (fallback si falta env en Render) */
-export const PRODUCTION_BASE_URL = "https://aurea-isyq.onrender.com";
+export const PRODUCTION_BASE_URL = "https://www.aureajoyas.com.ar";
 
 export function getBaseUrl() {
   const fromEnv = (
