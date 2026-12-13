@@ -1,10 +1,12 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { SITE } from "@/lib/config";
 import { InstagramLink } from "@/components/InstagramLink";
 import { InstagramIcon, WhatsAppIcon } from "@/components/Icons";
+
+const HERO_TITLE = `${SITE.name} | Joyas de leche materna`;
 
 export function HeroBrand() {
   const [typed, setTyped] = useState("");
@@ -17,14 +19,14 @@ export function HeroBrand() {
     setReduceMotion(prefersReduce);
 
     if (prefersReduce) {
-      setTyped(SITE.name);
+      setTyped(HERO_TITLE);
       setDone(true);
       setShowRest(true);
       return;
     }
 
     let i = 0;
-    const full = SITE.name;
+    const full = HERO_TITLE;
     let interval: number | undefined;
     const startDelay = window.setTimeout(() => {
       interval = window.setInterval(() => {
@@ -76,8 +78,8 @@ export function HeroBrand() {
           <span>❄️</span>
         </p>
         <h1
-          className="font-serif text-[3rem] leading-[0.92] tracking-[0.03em] text-[#4a3b30] sm:text-6xl md:text-7xl"
-          aria-label={SITE.name}
+          className="font-serif text-[2.4rem] leading-[1] tracking-[0.02em] text-[#4a3b30] sm:text-5xl md:text-6xl"
+          aria-label={HERO_TITLE}
         >
           <span>{typed}</span>
           <span
@@ -93,11 +95,14 @@ export function HeroBrand() {
             showRest ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8b1e2d]">
-            {SITE.tagline} · Cápsula Navideña
-          </p>
-          <p className="mx-auto mt-3 max-w-md font-serif text-xl leading-snug text-[#5c4a3d] md:mx-0 md:text-2xl">
+          <p className="mx-auto mt-5 max-w-md font-serif text-xl leading-snug text-[#5c4a3d] md:mx-0 md:text-2xl">
             {SITE.manifesto}
+          </p>
+          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b1e2d]">
+            Leche materna | Cabello | Cenizas | ADN.
+          </p>
+          <p className="mt-2 text-sm text-[#5c4a3d]">
+            Paraná, Entre Ríos | Envíos a todo el país.
           </p>
 
           <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:justify-center md:justify-start">
