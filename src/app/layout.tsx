@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: SEO.defaultTitle,
   description: SEO.defaultDescription,
-  keywords: SEO.keywords,
+  keywords: [...SEO.keywords],
   applicationName: SITE.name,
   authors: [{ name: SITE.brandFull }],
   creator: SITE.brandFull,
