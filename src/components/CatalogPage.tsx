@@ -19,8 +19,8 @@ type Product = {
   promotionEndsAt?: string | null;
 };
 
-const CATEGORY_ORDER = ["Plata 925", "ORO 18K", "Sin Bordes", "Bordes de Acero", "Mascotas"];
-const PINNED_CATEGORIES = ["Plata 925", "ORO 18K"];
+const CATEGORY_ORDER = ["Plata 925", "Joyas personalizadas", "Sin Bordes", "Bordes de Acero", "Mascotas"];
+const PINNED_CATEGORIES = ["Plata 925", "Joyas personalizadas"];
 
 function categoryKey(value: string) {
   const n = value.trim().toLowerCase().replace(/\s+/g, " ");
@@ -60,7 +60,6 @@ export function CatalogPage() {
   const categories = useMemo(() => {
     const unique = [...new Set(products.map((p) => p.category).filter(Boolean))];
     const labels = PINNED_CATEGORIES.map((pinned) => {
-      if (sameCategory(pinned, "ORO 18K")) return "ORO 18K";
       return unique.find((c) => sameCategory(c, pinned)) ?? pinned;
     });
     const extra = unique.filter(
