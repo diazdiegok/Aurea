@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { HomeSplash } from "@/components/HomeSplash";
 import { ChristmasSnow } from "@/components/ChristmasSnow";
+import { SiteThemeProvider } from "@/context/SiteThemeContext";
+import { getSiteSettings } from "@/lib/site-settings";
 import { SITE, getBaseUrl } from "@/lib/config";
 import "./globals.css";
 
@@ -26,6 +28,9 @@ const display = Syne({
   variable: "--font-display",
 });
 
+// El estilo (Navidad sí/no) se lee de la base en cada visita.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: SITE.brandFull,
@@ -45,11 +50,13 @@ export const viewport = {
   colorScheme: "only light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { christmasMode } = await getSiteSettings();
+
   return (
     <html
       lang="es"
@@ -57,14 +64,16 @@ export default function RootLayout({
       style={{ colorScheme: "only light", backgroundColor: "#f7f1ea" }}
     >
       <body className="flex min-h-full flex-col bg-[#f7f1ea] font-sans text-[#4a3b30] antialiased">
-        <CartProvider>
-          <Header />
-          {children}
-          <Footer />
-          <CartDrawer />
-          <ChristmasSnow />
-          <HomeSplash />
-        </CartProvider>
+        <SiteThemeProvider christmas={christmasMode}>
+          <CartProvider>
+            <Header />
+            {children}
+            <Footer />
+            <CartDrawer />
+            {christmasMode && <ChristmasSnow />}
+            <HomeSplash />
+          </CartProvider>
+        </SiteThemeProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useChristmas } from "@/context/SiteThemeContext";
 
 type Splash = {
   active: boolean;
@@ -14,6 +15,7 @@ type Splash = {
 
 export function HomeSplash() {
   const pathname = usePathname();
+  const christmas = useChristmas();
   const [splash, setSplash] = useState<Splash | null>(null);
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -83,6 +85,7 @@ export function HomeSplash() {
           }}
           aria-hidden
         />
+        {christmas && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 flex justify-around px-6 pt-2"
@@ -101,6 +104,7 @@ export function HomeSplash() {
             )
           )}
         </div>
+        )}
         <button
           type="button"
           onClick={close}
@@ -126,7 +130,7 @@ export function HomeSplash() {
           }`}
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-[#e4c48a]">
-            🎄 Aurea Joyas · Navidad ✨
+            {christmas ? "🎄 Aurea Joyas · Navidad ✨" : "Aurea Joyas"}
           </p>
           <h2
             id="home-splash-title"

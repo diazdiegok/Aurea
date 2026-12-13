@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { HeroBrand } from "@/components/HeroBrand";
+import { useChristmas } from "@/context/SiteThemeContext";
 import { SearchIcon } from "@/components/Icons";
 
 type Product = {
@@ -49,6 +50,7 @@ function displayPrice(product: Product) {
 }
 
 export function CatalogPage() {
+  const christmas = useChristmas();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState(DEFAULT_CATEGORY);
@@ -117,29 +119,46 @@ export function CatalogPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#d4b896] bg-[linear-gradient(155deg,#f8efe6_0%,#f7f1ea_45%,#eef2ec_100%)]">
+      <section
+        className={`relative overflow-hidden border-b ${
+          christmas
+            ? "border-[#d4b896] bg-[linear-gradient(155deg,#f8efe6_0%,#f7f1ea_45%,#eef2ec_100%)]"
+            : "border-[#e4d5c5] bg-[linear-gradient(165deg,#f3e8dc_0%,#f7f1ea_48%,#efe4d8_100%)]"
+        }`}
+      >
         <div
-          className="pointer-events-none absolute inset-0 opacity-75"
+          className={`pointer-events-none absolute inset-0 ${
+            christmas ? "opacity-75" : "opacity-50"
+          }`}
           style={{
-            backgroundImage:
-              "radial-gradient(ellipse 65% 55% at 12% 15%, rgba(139,30,45,0.14), transparent 55%), radial-gradient(ellipse 65% 55% at 90% 80%, rgba(29,66,47,0.14), transparent 55%), radial-gradient(ellipse 50% 45% at 50% 10%, rgba(212,163,83,0.18), transparent 55%)",
+            backgroundImage: christmas
+              ? "radial-gradient(ellipse 65% 55% at 12% 15%, rgba(139,30,45,0.14), transparent 55%), radial-gradient(ellipse 65% 55% at 90% 80%, rgba(29,66,47,0.14), transparent 55%), radial-gradient(ellipse 50% 45% at 50% 10%, rgba(212,163,83,0.18), transparent 55%)"
+              : "radial-gradient(ellipse 80% 60% at 18% 18%, #d4b89655, transparent 55%), radial-gradient(ellipse 70% 50% at 92% 78%, #c9956a28, transparent 50%)",
           }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-3 select-none text-2xl opacity-70 sm:left-8 sm:top-5 sm:text-3xl"
-        >
-          ❄️ ✨
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-3 select-none text-2xl opacity-70 sm:right-8 sm:top-5 sm:text-3xl"
-        >
-          ✨ 🎄
-        </div>
-        <div className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full bg-[#1d422f]/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-10 bottom-0 h-44 w-44 rounded-full bg-[#8b1e2d]/12 blur-3xl" />
-
+        {christmas ? (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-3 select-none text-2xl opacity-70 sm:left-8 sm:top-5 sm:text-3xl"
+            >
+              ❄️ ✨
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-3 select-none text-2xl opacity-70 sm:right-8 sm:top-5 sm:text-3xl"
+            >
+              ✨ 🎄
+            </div>
+            <div className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full bg-[#1d422f]/10 blur-3xl" />
+            <div className="pointer-events-none absolute -left-10 bottom-0 h-44 w-44 rounded-full bg-[#8b1e2d]/12 blur-3xl" />
+          </>
+        ) : (
+          <>
+            <div className="pointer-events-none absolute -right-16 top-10 h-56 w-56 rounded-full bg-[#d4b896]/15 blur-3xl" />
+            <div className="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-[#a67c52]/10 blur-3xl" />
+          </>
+        )}
         <HeroBrand />
       </section>
 
@@ -160,8 +179,12 @@ export function CatalogPage() {
                   onClick={() => setCategory(cat)}
                   className={`shrink-0 rounded-full px-4 py-2 text-[13px] transition duration-300 sm:px-5 sm:text-sm ${
                     sameCategory(category, cat)
-                      ? "bg-[#8b1e2d] text-[#fdf5e6] shadow-[0_8px_18px_-10px_rgba(139,30,45,0.8)]"
-                      : "bg-white/70 text-[#6d5c4d] ring-1 ring-[#e4d5c5] hover:text-[#8b1e2d] hover:ring-[#d4a353]"
+                      ? christmas
+                        ? "bg-[#8b1e2d] text-[#fdf5e6] shadow-[0_8px_18px_-10px_rgba(139,30,45,0.8)]"
+                        : "bg-[#4a3b30] text-[#f7f1ea] shadow-[0_8px_18px_-10px_rgba(74,59,48,0.8)]"
+                      : christmas
+                        ? "bg-white/70 text-[#6d5c4d] ring-1 ring-[#e4d5c5] hover:text-[#8b1e2d] hover:ring-[#d4a353]"
+                        : "bg-white/70 text-[#6d5c4d] ring-1 ring-[#e4d5c5] hover:text-[#4a3b30] hover:ring-[#c9b29a]"
                   }`}
                 >
                   {categoryLabel(cat)}

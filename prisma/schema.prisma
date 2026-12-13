@@ -101,3 +101,10 @@ model HomeSplash {
   imageUrl  String?
   updatedAt DateTime @updatedAt
 }
+
+model SiteSettings {
+  id            String   @id @default("site")
+  christmasMode Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+

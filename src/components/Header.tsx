@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/config";
 import { useCart } from "@/context/CartContext";
+import { useChristmas } from "@/context/SiteThemeContext";
 import { CartIcon, TruckIcon } from "@/components/Icons";
 
 const NAV = [
@@ -26,6 +27,7 @@ function isActive(pathname: string, href: string) {
 export function Header() {
   const { count, openCart } = useCart();
   const pathname = usePathname();
+  const christmas = useChristmas();
   const [pop, setPop] = useState(false);
 
   useEffect(() => {
@@ -36,10 +38,18 @@ export function Header() {
   }, [count]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#d4b896]/80 bg-[#f7f1ea]/95 backdrop-blur-md">
-      <div className="bg-gradient-to-r from-[#6d1724] via-[#8b1e2d] to-[#1a3c2b] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-[#fdf5e6]">
-        <span>🎄 Cápsula Navideña · Regalá una joya eterna esta Navidad · Envíos a todo el país ✨</span>
-      </div>
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md ${
+        christmas
+          ? "border-[#d4b896]/80 bg-[#f7f1ea]/95"
+          : "border-[#e4d5c5]/70 bg-[#f7f1ea]/92"
+      }`}
+    >
+      {christmas && (
+        <div className="bg-gradient-to-r from-[#6d1724] via-[#8b1e2d] to-[#1a3c2b] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-[#fdf5e6]">
+          <span>🎄 Cápsula Navideña · Regalá una joya eterna esta Navidad · Envíos a todo el país ✨</span>
+        </div>
+      )}
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
         <Link
@@ -61,10 +71,12 @@ export function Header() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#a67c52] transition duration-300 group-hover:tracking-[0.32em] sm:text-[11px]">
               {SITE.tagline}
             </p>
-            <span className="hidden items-center gap-1 rounded-full border border-[#8b1e2d]/25 bg-[#8b1e2d]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7a1c28] sm:inline-flex">
-              <span aria-hidden="true">❄</span>
-              Navidad
-            </span>
+            {christmas && (
+              <span className="hidden items-center gap-1 rounded-full border border-[#8b1e2d]/25 bg-[#8b1e2d]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7a1c28] sm:inline-flex">
+                <span aria-hidden="true">❄</span>
+                Navidad
+              </span>
+            )}
           </span>
         </Link>
 
@@ -86,13 +98,21 @@ export function Header() {
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className={`btn-press relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8b1e2d] text-[#fdf5e6] shadow-[0_6px_16px_-8px_rgba(139,30,45,0.7)] hover:bg-[#701623] ${
-              pop ? "animate-cart-pop" : ""
-            }`}
+            className={`btn-press relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
+              christmas
+                ? "bg-[#8b1e2d] text-[#fdf5e6] shadow-[0_6px_16px_-8px_rgba(139,30,45,0.7)] hover:bg-[#701623]"
+                : "bg-[#4a3b30] text-[#f7f1ea] hover:bg-[#5c4a3d]"
+            } ${pop ? "animate-cart-pop" : ""}`}
           >
             <CartIcon className="h-5 w-5" />
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d4a353] px-1 text-[11px] font-bold text-[#1e140d] shadow-sm">
+              <span
+                className={`absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold shadow-sm ${
+                  christmas
+                    ? "bg-[#d4a353] text-[#1e140d]"
+                    : "bg-[#a67c52] text-white"
+                }`}
+              >
                 {count}
               </span>
             )}
@@ -122,6 +142,7 @@ export function Header() {
         </div>
       </nav>
 
+      {christmas && (
       <div
         aria-hidden="true"
         className="pointer-events-none relative h-3 w-full overflow-hidden border-t border-[#e4d5c5]/50 bg-[#f7f1ea]/60"
@@ -153,6 +174,7 @@ export function Header() {
           ))}
         </div>
       </div>
+      )}
     </header>
   );
 }

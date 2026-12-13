@@ -9,6 +9,7 @@ import { AdminOrders } from "@/components/AdminOrders";
 import { AdminCoupons } from "@/components/AdminCoupons";
 import { AdminPromotions } from "@/components/AdminPromotions";
 import { AdminCategories } from "@/components/AdminCategories";
+import { AdminChristmas } from "@/components/AdminChristmas";
 import { AdminHome } from "@/components/AdminHome";
 import { ConfirmDialog, NoticeDialog } from "@/components/ConfirmDialog";
 
@@ -436,7 +437,7 @@ export function AdminPanel() {
         <AdminDashboard onGoOrders={() => setTab("orders")} />
       )}
 
-      {tab === "home" && <AdminHome />}
+      {tab === "home" && (<><AdminChristmas /><AdminHome /></>)}
 
       {tab === "orders" && <AdminOrders products={products} />}
 
