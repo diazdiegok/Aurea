@@ -21,12 +21,17 @@ type Product = {
 
 const CATEGORY_ORDER = ["Plata 925", "Joyas personalizadas", "Sin Bordes", "Bordes de Acero", "Mascotas"];
 const PINNED_CATEGORIES = ["Plata 925", "Joyas personalizadas"];
+const DEFAULT_CATEGORY = "Plata 925";
 
 function categoryKey(value: string) {
   const n = value.trim().toLowerCase().replace(/\s+/g, " ");
   if (n === "18k" || n === "oro 18k" || n === "oro18k") return "oro 18k";
   if (n === "plata 925" || n === "plata925") return "plata 925";
   return n;
+}
+
+function categoryLabel(value: string) {
+  return categoryKey(value) === "plata 925" ? "PLATA" : value;
 }
 
 function sameCategory(a: string, b: string) {
@@ -46,7 +51,7 @@ function displayPrice(product: Product) {
 export function CatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [category, setCategory] = useState("Todos");
+  const [category, setCategory] = useState(DEFAULT_CATEGORY);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
 
@@ -74,13 +79,13 @@ export function CatalogPage() {
           ? 99
           : CATEGORY_ORDER.findIndex((x) => sameCategory(x, b)))
     );
-    return ["Todos", ...labels, ...extra];
+    return [...labels, ...extra];
   }, [products]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = products.filter((p) => {
-      if (category !== "Todos" && !sameCategory(p.category, category)) return false;
+      if (!sameCategory(p.category, category)) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -103,7 +108,7 @@ export function CatalogPage() {
   }, [products, category, query, sort]);
 
   const lookbookPiece =
-    !query.trim() && category === "Todos" && sort === "featured"
+    !query.trim() && sameCategory(category, DEFAULT_CATEGORY) && sort === "featured"
       ? filtered.find((p) => p.featured) ?? null
       : null;
   const gridProducts = lookbookPiece
@@ -159,7 +164,7 @@ export function CatalogPage() {
                       : "bg-white/70 text-[#6d5c4d] ring-1 ring-[#e4d5c5] hover:text-[#8b1e2d] hover:ring-[#d4a353]"
                   }`}
                 >
-                  {cat}
+                  {categoryLabel(cat)}
                 </button>
               ))}
               <select
@@ -201,16 +206,16 @@ export function CatalogPage() {
           ) : filtered.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-[#d4b896] bg-white/50 p-12 text-center">
               <p className="font-serif text-2xl text-[#4a3b30]">
-                {query.trim() || category !== "Todos"
+                {query.trim()
                   ? "No encontramos piezas con esa búsqueda"
                   : "Pronto vas a ver productos acá"}
               </p>
-              {(query.trim() || category !== "Todos") && (
+              {query.trim() && (
                 <button
                   type="button"
                   onClick={() => {
                     setQuery("");
-                    setCategory("Todos");
+                    setCategory(DEFAULT_CATEGORY);
                   }}
                   className="mt-4 rounded-full bg-[#4a3b30] px-5 py-2 text-sm text-white"
                 >
