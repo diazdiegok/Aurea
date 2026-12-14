@@ -47,5 +47,15 @@ try {
   console.warn("No se pudo cargar Joyas personalizadas.");
 }
 
+console.log("Ajustando nombres y descripciones de productos...");
+try {
+  execSync("npx tsx prisma/fix-product-texts.mts", {
+    stdio: "inherit",
+    cwd: root,
+  });
+} catch {
+  console.warn("No se pudieron ajustar los textos de productos.");
+}
+
 console.log("Iniciando servidor...");
 execSync("npx next start", { stdio: "inherit", cwd: root });

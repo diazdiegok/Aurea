@@ -4,8 +4,8 @@ export const SITE = {
   /** Nombre que aparece en correos al cliente */
   emailBrand: "Aurea Joyas ADN",
   contactEmail: "aureajoyasadn@gmail.com",
-  tagline: "Joyas ADN",
-  subtitle: "Accesorios y box personalizados",
+  tagline: "Leche materna y ADN",
+  subtitle: "Joyas de leche materna y ADN en plata 925",
   manifesto: "Cada historia merece convertirse en un recuerdo para siempre.",
   whatsapp: "5493435001061",
   instagramHandle: "aurea.joyasadn",

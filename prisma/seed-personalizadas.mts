@@ -3,7 +3,7 @@
  * (fotos de clientas). Idempotente: se puede correr en cada arranque y
  * nunca pisa productos existentes (se identifican por foto) y se ejecuta una sola vez:
  * al terminar marca la categoría con order = 1, así no reaparecen si después los borrás.
- * Precio 0 = "Consultar precio" en la tienda; se edita desde el admin.
+ * Precio 0 = "Cotizá la tuya" en la tienda; se edita desde el admin.
  */
 import { createDb } from "./create-db";
 

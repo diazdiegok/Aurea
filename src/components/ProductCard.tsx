@@ -43,7 +43,7 @@ export function ProductCard({
   const showTwoForOne = Boolean(product.twoForOne);
   const consultOnly = product.price <= 0;
   const consultUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-    `Hola! Quiero consultar por: ${product.name}`
+    `Hola! Me gustó "${product.name}" y quiero consultar por una joya personalizada.`
   )}`;
 
   function handleAdd() {
@@ -161,9 +161,14 @@ export function ProductCard({
           <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#efe4d8] pt-3.5">
             <div>
               {consultOnly ? (
-                <p className="font-serif text-xl font-medium tracking-wide text-[#4a3b30]">
-                  Consultar precio
-                </p>
+                <>
+                  <p className="font-serif text-xl font-medium tracking-wide text-[#4a3b30]">
+                    Cotizá la tuya
+                  </p>
+                  <p className="text-xs text-[#8a7b6e]">
+                    Pieza personalizada, hecha a pedido
+                  </p>
+                </>
               ) : onSale ? (
                 <>
                   <p className="text-sm text-[#9a8b7e] line-through decoration-[#c45c26]/70">
@@ -192,7 +197,7 @@ export function ProductCard({
                 rel="noopener noreferrer"
                 className="btn-press rounded-full bg-[#8b1e2d] px-4 py-2.5 text-sm font-medium text-[#fdf5e6] hover:bg-[#701623]"
               >
-                Consultar
+                Quiero la mía
               </a>
             ) : (
               <button

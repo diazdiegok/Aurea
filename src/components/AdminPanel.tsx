@@ -206,7 +206,7 @@ export function AdminPanel() {
     setForm({
       name: product.name,
       description: product.description,
-      price: formatPriceInput(product.price),
+      price: product.price > 0 ? formatPriceInput(product.price) : "",
       category: product.category,
       featured: product.featured,
       active: product.active,
@@ -235,7 +235,8 @@ export function AdminPanel() {
       return;
     }
 
-    const price = parsePriceARS(form.price);
+    // Precio vacío = pieza personalizada (se muestra "Cotizá la tuya").
+    const price = form.price.trim() === "" ? 0 : parsePriceARS(form.price);
     if (price == null) {
       setMessage("Ingresá un precio válido, por ejemplo 290.000");
       return;
@@ -476,7 +477,7 @@ export function AdminPanel() {
             />
           </label>
           <label className="block text-sm font-medium text-[#5c4a3d]">
-            Precio (ARS) *
+            Precio (ARS)
             <input
               type="text"
               inputMode="decimal"
@@ -495,10 +496,11 @@ export function AdminPanel() {
                 }
               }}
               className={inputClass}
-              required
             />
             <span className="mt-1 block text-xs font-normal text-[#9a8b7e]">
-              El punto es para miles: 290.000 = doscientos noventa mil.
+              El punto es para miles: 290.000 = doscientos noventa mil. Dejalo
+              vacío si es una pieza personalizada (se muestra &quot;Cotizá la
+              tuya&quot; y un botón para consultar por WhatsApp).
             </span>
           </label>
           <label className="block text-sm font-medium text-[#5c4a3d] sm:col-span-2">
@@ -708,7 +710,8 @@ export function AdminPanel() {
                   )}
                 </p>
                 <p className="text-sm text-stone-500">
-                  {product.category} · {formatPrice(product.price)}
+                  {product.category} ·{" "}
+                  {product.price > 0 ? formatPrice(product.price) : "Personalizada"}
                   {product.twoForOne ? " · 2x1" : ""}
                   {product.freeShipping !== false ? " · envío gratis" : ""}
                 </p>
